@@ -1,0 +1,552 @@
+/* =====================================================
+   FACHSCHAFT INFORMATIK ESG - STYLESHEET
+   =====================================================
+   Autor: Fachschaft Informatik ESG
+   Beschreibung: Styles für die Schulwebsite
+   ===================================================== */
+
+/* ----- CSS VARIABLEN (Farben & Gradienten) ----- */
+:root {
+  --primary: #2563eb;      /* Hauptfarbe: Blau */
+  --secondary: #7c3aed;    /* Sekundärfarbe: Lila */
+  --accent: #06b6d4;       /* Akzentfarbe: Cyan */
+  --dark: #1a1b1e;         /* Dunkler Text */
+  --light: #f8fafc;        /* Heller Hintergrund */
+  --gray: #64748b;         /* Grauer Text */
+  /* Farbverläufe für moderne Optik */
+  --gradient-1: linear-gradient(135deg, #2563eb, #7c3aed);
+  --gradient-2: linear-gradient(135deg, #06b6d4, #2563eb);
+}
+
+/* ----- RESET & BASIS ----- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }  /* Sanftes Scrollen */
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--dark);
+  background: var(--light);
+}
+
+/* =====================================================
+   SPRACHUMSCHALTUNG (DE/EN)
+   Versteckt Texte basierend auf data-lang Attribut
+   ===================================================== */
+/* Deutsche Texte ausblenden wenn Englisch aktiv */
+html[data-lang="en"] .t-de { display: none; }
+/* Englische Texte ausblenden wenn Deutsch aktiv */
+html[data-lang="de"] .t-en { display: none; }
+
+/* =====================================================
+   NAVIGATION
+   ===================================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);  /* Glaseffekt */
+  box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+  z-index: 1000;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.75rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo mit Schullogo und Text */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+.nav-logo svg { height: 40px; width: auto; }
+.logo-text {
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Navigationslinks */
+.nav-menu { display: flex; align-items: center; gap: 2rem; }
+.nav-link {
+  color: var(--dark);
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+}
+/* Unterstrich-Animation beim Hover */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 2px;
+  background: var(--gradient-1);
+  transition: width 0.3s;
+}
+.nav-link:hover::after { width: 100%; }
+.nav-link:hover { color: var(--primary); }
+
+/* Sprachauswahl-Buttons */
+.lang-toggle {
+  display: flex;
+  gap: 0.25rem;
+  background: var(--light);
+  padding: 0.25rem;
+  border-radius: 6px;
+}
+.lang-radio { display: none; }  /* Versteckt Radio-Inputs */
+.lang-btn {
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--gray);
+  transition: all 0.2s;
+}
+/* Aktiver Sprach-Button */
+.lang-radio:checked + .lang-btn {
+  background: var(--gradient-1);
+  color: white;
+}
+
+/* ----- MOBILES MENÜ (Hamburger) ----- */
+.menu-toggle { display: none; }
+.hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; }
+.hamburger span {
+  width: 25px; height: 3px;
+  background: var(--dark);
+  border-radius: 3px;
+  transition: all 0.3s;
+}
+
+@media (max-width: 768px) {
+  .hamburger { display: flex; z-index: 1001; }
+  .nav-menu {
+    position: fixed;
+    top: 0; right: -100%;
+    width: 70%; height: 100vh;
+    background: white;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+    transition: right 0.3s;
+  }
+  /* Menü öffnen wenn Checkbox aktiviert */
+  .menu-toggle:checked ~ .nav-menu { right: 0; }
+  /* Hamburger zu X transformieren */
+  .menu-toggle:checked ~ .hamburger span:nth-child(1) { transform: rotate(45deg) translate(6px,6px); }
+  .menu-toggle:checked ~ .hamburger span:nth-child(2) { opacity: 0; }
+  .menu-toggle:checked ~ .hamburger span:nth-child(3) { transform: rotate(-45deg) translate(6px,-6px); }
+  .nav-logo { font-size: 1rem; }
+  .nav-logo svg { height: 32px; }
+}
+
+/* =====================================================
+   HERO SECTION - Startseite mit Code-Animation
+   ===================================================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  overflow: hidden;
+  padding-top: 60px;
+}
+
+/* Animierte Code-Zeilen im Hintergrund */
+.code-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0.15;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  color: #22d3ee;
+}
+.code-line {
+  position: absolute;
+  white-space: nowrap;
+  animation: codeScroll 20s linear infinite;
+}
+/* Verschiedene Startpositionen und Geschwindigkeiten */
+.code-line:nth-child(1) { top: 5%; left: -100%; animation-delay: 0s; }
+.code-line:nth-child(2) { top: 15%; left: -100%; animation-delay: -3s; animation-duration: 25s; }
+.code-line:nth-child(3) { top: 25%; left: -100%; animation-delay: -6s; animation-duration: 18s; }
+.code-line:nth-child(4) { top: 35%; left: -100%; animation-delay: -9s; animation-duration: 22s; }
+.code-line:nth-child(5) { top: 45%; left: -100%; animation-delay: -2s; animation-duration: 28s; }
+.code-line:nth-child(6) { top: 55%; left: -100%; animation-delay: -5s; animation-duration: 20s; }
+.code-line:nth-child(7) { top: 65%; left: -100%; animation-delay: -8s; animation-duration: 24s; }
+.code-line:nth-child(8) { top: 75%; left: -100%; animation-delay: -1s; animation-duration: 19s; }
+.code-line:nth-child(9) { top: 85%; left: -100%; animation-delay: -4s; animation-duration: 26s; }
+.code-line:nth-child(10) { top: 95%; left: -100%; animation-delay: -7s; animation-duration: 21s; }
+
+@keyframes codeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(100vw + 100%)); }
+}
+
+/* Schwebende Symbole (Binärzahlen, Klammern) */
+.floating-symbols {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.symbol {
+  position: absolute;
+  font-family: 'Courier New', monospace;
+  font-size: 2rem;
+  color: rgba(124, 58, 237, 0.3);
+  animation: float 6s ease-in-out infinite;
+}
+.symbol:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+.symbol:nth-child(2) { top: 20%; right: 15%; animation-delay: -1s; font-size: 3rem; }
+.symbol:nth-child(3) { top: 60%; left: 5%; animation-delay: -2s; }
+.symbol:nth-child(4) { top: 70%; right: 10%; animation-delay: -3s; font-size: 2.5rem; }
+.symbol:nth-child(5) { top: 40%; left: 20%; animation-delay: -4s; }
+.symbol:nth-child(6) { bottom: 15%; left: 15%; animation-delay: -5s; font-size: 1.5rem; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+  50% { transform: translateY(-20px) rotate(5deg); opacity: 0.6; }
+}
+
+/* Hero Inhalt */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  padding: 2rem;
+  max-width: 900px;
+  animation: fadeIn 1s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Terminal-Box für modernen Look */
+.terminal-box {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+  display: inline-block;
+}
+.terminal-header {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 1rem;
+}
+.terminal-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+}
+.terminal-dot:nth-child(1) { background: #ef4444; }
+.terminal-dot:nth-child(2) { background: #eab308; }
+.terminal-dot:nth-child(3) { background: #22c55e; }
+.terminal-text {
+  font-family: 'Courier New', monospace;
+  color: #22d3ee;
+  font-size: 1.1rem;
+}
+.terminal-text .cursor {
+  display: inline-block;
+  width: 10px;
+  background: #22d3ee;
+  animation: blink 1s infinite;
+}
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 900;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #fff, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  margin-bottom: 2rem;
+  color: rgba(255,255,255,0.8);
+}
+.btn-primary {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  background: var(--gradient-1);
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 700;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4);
+}
+
+/* =====================================================
+   SEKTIONEN (Allgemein)
+   ===================================================== */
+.section { padding: 5rem 2rem; }
+.container { max-width: 1200px; margin: 0 auto; }
+.section-header { text-align: center; margin-bottom: 3rem; }
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+.section-description { color: var(--gray); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+/* ----- FACHSCHAFT SECTION ----- */
+.fachschaft-section { background: white; }
+
+.team-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+.team-image { border-radius: 16px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.15); }
+.team-image img { width: 100%; display: block; transition: transform 0.3s; }
+.team-image:hover img { transform: scale(1.03); }
+.team-heading {
+  font-size: 2rem;
+  font-weight: 800;
+  background: var(--gradient-2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+.team-paragraph { color: var(--gray); line-height: 1.8; }
+
+/* Ziele-Karten */
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+.goal-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: transform 0.3s;
+}
+.goal-card:hover { transform: translateY(-8px); }
+.goal-icon { font-size: 3rem; margin-bottom: 1rem; }
+.goal-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
+.goal-description { color: var(--gray); font-size: 0.95rem; }
+
+/* Timeline */
+.activities-title {
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 2rem;
+  color: var(--secondary);
+}
+.timeline { max-width: 700px; margin: 0 auto; position: relative; padding-left: 30px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--gradient-1);
+}
+.timeline-item { margin-bottom: 2rem; position: relative; }
+.timeline-marker {
+  position: absolute;
+  left: -30px;
+  width: 16px; height: 16px;
+  background: white;
+  border: 3px solid var(--primary);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+.timeline-content {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+.timeline-heading { color: var(--primary); font-weight: 700; margin-bottom: 0.25rem; }
+.timeline-text { color: var(--gray); font-size: 0.95rem; }
+
+/* ----- LEHRPLAN SECTION ----- */
+.curriculum-section { background: var(--light); }
+.curriculum-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.curriculum-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s;
+  border-top: 4px solid var(--primary);
+}
+.curriculum-card:hover { transform: translateY(-8px); }
+.curriculum-badge {
+  display: inline-block;
+  background: var(--gradient-1);
+  color: white;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+.curriculum-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; }
+.curriculum-list { list-style: none; }
+.curriculum-list li {
+  padding: 0.5rem 0 0.5rem 1.5rem;
+  position: relative;
+  color: var(--gray);
+}
+.curriculum-list li::before {
+  content: '>';
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: bold;
+}
+
+/* ----- OBERSTUFE SECTION ----- */
+.oberstufe-section { background: white; }
+.oberstufe-image {
+  max-width: 800px;
+  margin: 0 auto 3rem;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+.oberstufe-image img { width: 100%; display: block; }
+.oberstufe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+.oberstufe-card {
+  background: linear-gradient(135deg, rgba(37,99,235,0.05), rgba(124,58,237,0.05));
+  padding: 2rem;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  transition: all 0.3s;
+}
+.oberstufe-card:hover { border-color: var(--secondary); transform: translateY(-5px); }
+.oberstufe-badge {
+  display: inline-block;
+  background: var(--gradient-2);
+  color: white;
+  padding: 0.5rem 1.5rem;
+  border-radius: 20px;
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+.oberstufe-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem; }
+.oberstufe-list { list-style: none; }
+.oberstufe-list li {
+  padding: 0.6rem 0 0.6rem 1.5rem;
+  position: relative;
+  color: var(--gray);
+}
+.oberstufe-list li::before {
+  content: '#';
+  position: absolute;
+  left: 0;
+  color: var(--secondary);
+  font-weight: bold;
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+.footer {
+  background: linear-gradient(135deg, #1a1b1e, #2563eb);
+  color: white;
+  padding: 3rem 2rem 1.5rem;
+}
+.footer-container { max-width: 1200px; margin: 0 auto; }
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+.footer-heading { font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; }
+.footer-text { color: rgba(255,255,255,0.8); }
+.footer-links { list-style: none; }
+.footer-link {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  display: block;
+  padding: 0.3rem 0;
+  transition: color 0.2s;
+}
+.footer-link:hover { color: white; }
+.social-links { display: flex; gap: 0.75rem; }
+.social-link {
+  width: 40px; height: 40px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1.25rem;
+  transition: all 0.2s;
+}
+.social-link:hover { background: white; transform: translateY(-3px); }
+.footer-bottom { text-align: center; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.2); }
+.footer-copyright { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 768px) {
+  .team-intro { grid-template-columns: 1fr; }
+  .goals-grid, .curriculum-grid, .oberstufe-grid { grid-template-columns: 1fr; }
+  .footer-grid { text-align: center; }
+  .social-links { justify-content: center; }
+}
+
+/* Barrierefreiheit: Reduzierte Bewegung */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Fokus-Styles für Tastaturnavigation */
+*:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }

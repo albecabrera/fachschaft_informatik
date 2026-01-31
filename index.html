@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fachschaft Informatik der Elisabeth-Selbert-Gesamtschule Bonn">
+  <title>Fachschaft Informatik ESG</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/school.css">
+</head>
+<body>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav class="navbar">
+  <div class="nav-container">
+    <!-- Logo: Inline SVG (Code-Symbol) + Text -->
+    <a href="#home" class="nav-logo">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Hintergrund-Kreis mit Gradient -->
+        <defs>
+          <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#2563eb"/>
+            <stop offset="100%" style="stop-color:#7c3aed"/>
+          </linearGradient>
+        </defs>
+        <circle cx="20" cy="20" r="18" fill="url(#logoGrad)"/>
+        <!-- Code-Klammern < > -->
+        <path d="M16 14L10 20L16 26" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M24 14L30 20L24 26" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="logo-text">Fachschaft Informatik ESG</span>
+    </a>
+
+    <!-- Mobiles Menü (Checkbox-Hack) -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="hamburger"><span></span><span></span><span></span></label>
+
+    <!-- Navigation Links -->
+    <div class="nav-menu">
+      <a href="#home" class="nav-link"><span class="t-de">Startseite</span><span class="t-en">Home</span></a>
+      <a href="#fachschaft" class="nav-link"><span class="t-de">Fachschaft</span><span class="t-en">Department</span></a>
+      <a href="#lehrplaene" class="nav-link"><span class="t-de">Lehrpläne</span><span class="t-en">Curriculum</span></a>
+      <a href="#kontakt" class="nav-link"><span class="t-de">Kontakt</span><span class="t-en">Contact</span></a>
+
+      <!-- Sprachauswahl -->
+      <div class="lang-toggle">
+        <input type="radio" id="lang-de" name="lang" class="lang-radio" checked>
+        <label for="lang-de" class="lang-btn">DE</label>
+        <input type="radio" id="lang-en" name="lang" class="lang-radio">
+        <label for="lang-en" class="lang-btn">EN</label>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== HERO SECTION ==================== -->
+<section id="home" class="hero">
+  <!-- Animierte Code-Zeilen im Hintergrund -->
+  <div class="code-bg">
+    <div class="code-line">def learn_programming(): print("Hello, World!") # Python ist cool for i in range(100): solve_problem(i)</div>
+    <div class="code-line">function createWebsite() { const html = document.createElement('div'); html.innerHTML = 'Informatik macht Spass!'; }</div>
+    <div class="code-line">public class Schule { public static void main(String[] args) { System.out.println("Willkommen bei der ESG!"); } }</div>
+    <div class="code-line">SELECT * FROM schueler WHERE interesse = 'Informatik' ORDER BY motivation DESC LIMIT 100;</div>
+    <div class="code-line">import numpy as np; data = np.array([1, 0, 1, 1, 0, 1]); binary = ''.join(map(str, data))</div>
+    <div class="code-line">const robot = new Robot(); robot.move('forward'); robot.turn('left'); robot.celebrate();</div>
+    <div class="code-line">while (learning) { skills++; knowledge++; future.improve(); } // Endlosschleife des Lernens</div>
+    <div class="code-line">git commit -m "Neue Features hinzugefuegt" && git push origin main # Teamarbeit</div>
+    <div class="code-line">CREATE TABLE zukunft (id INT, traum VARCHAR(255), erfolg BOOLEAN DEFAULT TRUE);</div>
+    <div class="code-line">async function fetchData() { const response = await fetch('/api/wissen'); return response.json(); }</div>
+  </div>
+
+  <!-- Schwebende Informatik-Symbole -->
+  <div class="floating-symbols">
+    <span class="symbol">&lt;/&gt;</span>
+    <span class="symbol">{ }</span>
+    <span class="symbol">01</span>
+    <span class="symbol">[ ]</span>
+    <span class="symbol">#</span>
+    <span class="symbol">=&gt;</span>
+  </div>
+
+  <!-- Hero Inhalt -->
+  <div class="hero-content">
+    <!-- Terminal-Box -->
+    <div class="terminal-box">
+      <div class="terminal-header">
+        <span class="terminal-dot"></span>
+        <span class="terminal-dot"></span>
+        <span class="terminal-dot"></span>
+      </div>
+      <div class="terminal-text">
+        <span class="t-de">$ ./willkommen_bei_esg.sh</span>
+        <span class="t-en">$ ./welcome_to_esg.sh</span>
+        <span class="cursor">&nbsp;</span>
+      </div>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="t-de">Fachschaft Informatik</span>
+      <span class="t-en">Computer Science Dept.</span>
+    </h1>
+    <p class="hero-subtitle">
+      <span class="t-de">Elisabeth-Selbert-Gesamtschule Bonn - Digitale Bildung für die Zukunft</span>
+      <span class="t-en">Elisabeth-Selbert-Gesamtschule Bonn - Digital Education for the Future</span>
+    </p>
+    <a href="#fachschaft" class="btn-primary">
+      <span class="t-de">Mehr erfahren</span>
+      <span class="t-en">Learn More</span>
+    </a>
+  </div>
+</section>
+
+<!-- ==================== FACHSCHAFT SECTION ==================== -->
+<section id="fachschaft" class="section fachschaft-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="t-de">Unsere Fachschaft</span><span class="t-en">Our Department</span></h2>
+      <p class="section-description">
+        <span class="t-de">Wir fördern digitale Kompetenzen und bereiten Schüler auf die digitale Welt vor</span>
+        <span class="t-en">We promote digital skills and prepare students for the digital world</span>
+      </p>
+    </div>
+
+    <!-- Team Intro -->
+    <div class="team-intro">
+      <div class="team-image">
+        <img src="https://images.unsplash.com/photo-1650278795309-26295c74cf2b" alt="Team" loading="lazy">
+      </div>
+      <div class="team-text">
+        <h3 class="team-heading"><span class="t-de">Unser Team</span><span class="t-en">Our Team</span></h3>
+        <p class="team-paragraph">
+          <span class="t-de">Die Fachschaft Informatik besteht aus engagierten Lehrkräften, die mit Leidenschaft digitale Bildung vermitteln. Wir bieten modernen Informatikunterricht von der 6. Klasse bis zur Oberstufe an.</span>
+          <span class="t-en">The Computer Science Department consists of dedicated teachers who passionately teach digital education. We offer modern computer science instruction from grade 6 through high school.</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Ziele -->
+    <div class="goals-grid">
+      <div class="goal-card">
+        <div class="goal-icon">💡</div>
+        <h3 class="goal-title"><span class="t-de">Digitale Kompetenzen</span><span class="t-en">Digital Skills</span></h3>
+        <p class="goal-description"><span class="t-de">Förderung von Medienkompetenz</span><span class="t-en">Promoting media literacy</span></p>
+      </div>
+      <div class="goal-card">
+        <div class="goal-icon">🚀</div>
+        <h3 class="goal-title"><span class="t-de">Innovation</span><span class="t-en">Innovation</span></h3>
+        <p class="goal-description"><span class="t-de">Moderne Lehrmethoden</span><span class="t-en">Modern teaching methods</span></p>
+      </div>
+      <div class="goal-card">
+        <div class="goal-icon">🤝</div>
+        <h3 class="goal-title"><span class="t-de">Zusammenarbeit</span><span class="t-en">Collaboration</span></h3>
+        <p class="goal-description"><span class="t-de">Teamwork und Projekte</span><span class="t-en">Teamwork and projects</span></p>
+      </div>
+      <div class="goal-card">
+        <div class="goal-icon">🎯</div>
+        <h3 class="goal-title"><span class="t-de">Praxisorientierung</span><span class="t-en">Practical Focus</span></h3>
+        <p class="goal-description"><span class="t-de">Reale Projekte umsetzen</span><span class="t-en">Real project implementation</span></p>
+      </div>
+    </div>
+
+    <!-- Aktivitäten Timeline -->
+    <div class="activities-section">
+      <h3 class="activities-title"><span class="t-de">Unsere Aktivitäten</span><span class="t-en">Our Activities</span></h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <h4 class="timeline-heading"><span class="t-de">Programmier-Workshops</span><span class="t-en">Programming Workshops</span></h4>
+            <p class="timeline-text"><span class="t-de">Regelmäßige Workshops zu verschiedenen Sprachen</span><span class="t-en">Regular workshops on various languages</span></p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <h4 class="timeline-heading"><span class="t-de">Robotik-AG</span><span class="t-en">Robotics Club</span></h4>
+            <p class="timeline-text"><span class="t-de">Programmierung von Robotern</span><span class="t-en">Programming robots</span></p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <h4 class="timeline-heading"><span class="t-de">Hackathons</span><span class="t-en">Hackathons</span></h4>
+            <p class="timeline-text"><span class="t-de">Teilnahme an Wettbewerben</span><span class="t-en">Competition participation</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== LEHRPLÄNE SECTION ==================== -->
+<section id="lehrplaene" class="section curriculum-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="t-de">Lehrpläne Klasse 6-10</span><span class="t-en">Curriculum Grades 6-10</span></h2>
+      <p class="section-description">
+        <span class="t-de">Systematischer Aufbau digitaler Kompetenzen</span>
+        <span class="t-en">Systematic development of digital skills</span>
+      </p>
+    </div>
+
+    <div class="curriculum-grid">
+      <!-- Klasse 6 -->
+      <div class="curriculum-card">
+        <div class="curriculum-badge"><span class="t-de">Klasse 6</span><span class="t-en">Grade 6</span></div>
+        <h3 class="curriculum-title"><span class="t-de">Grundlagen</span><span class="t-en">Basics</span></h3>
+        <ul class="curriculum-list">
+          <li><span class="t-de">Computer & Betriebssysteme</span><span class="t-en">Computers & OS</span></li>
+          <li><span class="t-de">Internet & Kommunikation</span><span class="t-en">Internet & Communication</span></li>
+          <li><span class="t-de">Erste Programmierung</span><span class="t-en">First Programming</span></li>
+          <li><span class="t-de">Datenschutz</span><span class="t-en">Data Protection</span></li>
+        </ul>
+      </div>
+      <!-- Klasse 7 -->
+      <div class="curriculum-card">
+        <div class="curriculum-badge"><span class="t-de">Klasse 7</span><span class="t-en">Grade 7</span></div>
+        <h3 class="curriculum-title"><span class="t-de">Algorithmen</span><span class="t-en">Algorithms</span></h3>
+        <ul class="curriculum-list">
+          <li><span class="t-de">Algorithmisches Denken</span><span class="t-en">Algorithmic Thinking</span></li>
+          <li><span class="t-de">Scratch Programmierung</span><span class="t-en">Scratch Programming</span></li>
+          <li><span class="t-de">Verzweigungen & Schleifen</span><span class="t-en">Conditions & Loops</span></li>
+        </ul>
+      </div>
+      <!-- Klasse 8 -->
+      <div class="curriculum-card">
+        <div class="curriculum-badge"><span class="t-de">Klasse 8</span><span class="t-en">Grade 8</span></div>
+        <h3 class="curriculum-title"><span class="t-de">Python I</span><span class="t-en">Python I</span></h3>
+        <ul class="curriculum-list">
+          <li><span class="t-de">Python Grundlagen</span><span class="t-en">Python Basics</span></li>
+          <li><span class="t-de">Variablen & Datentypen</span><span class="t-en">Variables & Types</span></li>
+          <li><span class="t-de">Funktionen</span><span class="t-en">Functions</span></li>
+        </ul>
+      </div>
+      <!-- Klasse 9 -->
+      <div class="curriculum-card">
+        <div class="curriculum-badge"><span class="t-de">Klasse 9</span><span class="t-en">Grade 9</span></div>
+        <h3 class="curriculum-title"><span class="t-de">Web & Netzwerke</span><span class="t-en">Web & Networks</span></h3>
+        <ul class="curriculum-list">
+          <li><span class="t-de">HTML & CSS</span><span class="t-en">HTML & CSS</span></li>
+          <li><span class="t-de">Netzwerktechnologien</span><span class="t-en">Network Tech</span></li>
+          <li><span class="t-de">Webseiten erstellen</span><span class="t-en">Create Websites</span></li>
+        </ul>
+      </div>
+      <!-- Klasse 10 -->
+      <div class="curriculum-card">
+        <div class="curriculum-badge"><span class="t-de">Klasse 10</span><span class="t-en">Grade 10</span></div>
+        <h3 class="curriculum-title"><span class="t-de">OOP</span><span class="t-en">OOP</span></h3>
+        <ul class="curriculum-list">
+          <li><span class="t-de">Objektorientierung</span><span class="t-en">Object Orientation</span></li>
+          <li><span class="t-de">Datenstrukturen</span><span class="t-en">Data Structures</span></li>
+          <li><span class="t-de">Projektarbeit</span><span class="t-en">Project Work</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== OBERSTUFE SECTION ==================== -->
+<section class="section oberstufe-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="t-de">Oberstufe</span><span class="t-en">Upper School</span></h2>
+      <p class="section-description">
+        <span class="t-de">Vertiefung und Spezialisierung</span>
+        <span class="t-en">Advanced studies and specialization</span>
+      </p>
+    </div>
+
+    <div class="oberstufe-image">
+      <img src="https://images.unsplash.com/photo-1614696131965-cc559b1ecad1" alt="Advanced Learning" loading="lazy">
+    </div>
+
+    <div class="oberstufe-grid">
+      <!-- EF -->
+      <div class="oberstufe-card">
+        <div class="oberstufe-badge">EF</div>
+        <h3 class="oberstufe-title"><span class="t-de">Einführungsphase</span><span class="t-en">Introductory Phase</span></h3>
+        <ul class="oberstufe-list">
+          <li><span class="t-de">Java & OOP</span><span class="t-en">Java & OOP</span></li>
+          <li><span class="t-de">Datenstrukturen</span><span class="t-en">Data Structures</span></li>
+          <li><span class="t-de">Sortieralgorithmen</span><span class="t-en">Sorting Algorithms</span></li>
+          <li><span class="t-de">GUI-Programmierung</span><span class="t-en">GUI Programming</span></li>
+        </ul>
+      </div>
+      <!-- Q1 -->
+      <div class="oberstufe-card">
+        <div class="oberstufe-badge">Q1</div>
+        <h3 class="oberstufe-title"><span class="t-de">Qualifikationsphase 1</span><span class="t-en">Qualification Phase 1</span></h3>
+        <ul class="oberstufe-list">
+          <li><span class="t-de">Datenbanken & SQL</span><span class="t-en">Databases & SQL</span></li>
+          <li><span class="t-de">Web-Entwicklung</span><span class="t-en">Web Development</span></li>
+          <li><span class="t-de">REST APIs</span><span class="t-en">REST APIs</span></li>
+        </ul>
+      </div>
+      <!-- Q2 -->
+      <div class="oberstufe-card">
+        <div class="oberstufe-badge">Q2</div>
+        <h3 class="oberstufe-title"><span class="t-de">Qualifikationsphase 2</span><span class="t-en">Qualification Phase 2</span></h3>
+        <ul class="oberstufe-list">
+          <li><span class="t-de">Automatentheorie</span><span class="t-en">Automata Theory</span></li>
+          <li><span class="t-de">Kryptografie</span><span class="t-en">Cryptography</span></li>
+          <li><span class="t-de">KI Grundlagen</span><span class="t-en">AI Fundamentals</span></li>
+          <li><span class="t-de">Abiturprojekt</span><span class="t-en">Final Project</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer id="kontakt" class="footer">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div class="footer-section">
+        <h3 class="footer-heading"><span class="t-de">Kontakt</span><span class="t-en">Contact</span></h3>
+        <p class="footer-text">Elisabeth-Selbert-Gesamtschule</p>
+        <p class="footer-text">Bonn, Deutschland</p>
+        <p class="footer-text">informatik@esg-bonn.de</p>
+      </div>
+      <div class="footer-section">
+        <h3 class="footer-heading">Links</h3>
+        <ul class="footer-links">
+          <li><a href="https://www.esg-bonn.de" class="footer-link"><span class="t-de">Schulwebsite</span><span class="t-en">School Website</span></a></li>
+          <li><a href="#" class="footer-link"><span class="t-de">Impressum</span><span class="t-en">Legal Notice</span></a></li>
+          <li><a href="#" class="footer-link"><span class="t-de">Datenschutz</span><span class="t-en">Privacy</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3 class="footer-heading"><span class="t-de">Social</span><span class="t-en">Social</span></h3>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram">📷</a>
+          <a href="#" class="social-link" aria-label="GitHub">💻</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2026 Fachschaft Informatik ESG</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== MINIMAL JAVASCRIPT ==================== -->
+<!-- Nur für Sprachumschaltung (CSS kann data-lang nicht ändern) -->
+<script>
+// Sprachumschaltung - ändert data-lang Attribut
+document.getElementById('lang-de').onchange = function() {
+  document.documentElement.setAttribute('data-lang', 'de');
+  localStorage.setItem('lang', 'de');
+};
+document.getElementById('lang-en').onchange = function() {
+  document.documentElement.setAttribute('data-lang', 'en');
+  localStorage.setItem('lang', 'en');
+};
+// Gespeicherte Sprache laden
+(function() {
+  var lang = localStorage.getItem('lang') || 'de';
+  document.documentElement.setAttribute('data-lang', lang);
+  document.getElementById('lang-' + lang).checked = true;
+})();
+</script>
+
+</body>
+</html>
